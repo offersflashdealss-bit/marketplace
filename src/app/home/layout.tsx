@@ -11,7 +11,7 @@ const inter = Inter({
 
 const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!)
 
-export default function DesignFirstLayout({ children }: { children: React.ReactNode }) {
+export default function HomeLayout({ children }: { children: React.ReactNode }) {
   return (
     <ConvexProvider client={convex}>
       <div

@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
+import { ConvexClientProvider } from '../components/ConvexClientProvider'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             'var(--font-inter), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
         }}
       >
-        {children}
+        <ConvexClientProvider>
+          {children}
+        </ConvexClientProvider>
       </body>
     </html>
   )

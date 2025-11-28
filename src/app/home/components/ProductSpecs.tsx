@@ -3,9 +3,16 @@
 import { useQuery } from 'convex/react'
 import { api } from '../../../../convex/_generated/api'
 
-export function ProductSpecs() {
-  // Get product data from Convex
-  const product = useQuery(api.products.getProductByName, { name: 'ChronoX Pro — Automatic' })
+interface ProductSpecsProps {
+  product?: any // Optional product prop - if not provided, uses default ChronoX Pro data
+}
+
+export function ProductSpecs({ product: productProp }: ProductSpecsProps) {
+  // Get product data from Convex (fallback to ChronoX Pro if no product prop provided)
+  const fallbackProduct = useQuery(api.products.getProductByName, { name: 'ChronoX Pro — Automatic' })
+  
+  // Use provided product prop or fallback to database query
+  const product = productProp || fallbackProduct
 
   if (!product) {
     return <div>Loading...</div>

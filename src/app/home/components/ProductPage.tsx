@@ -8,7 +8,11 @@ import { ProductSpecs } from './ProductSpecs'
 import { CustomerReviews } from './CustomerReviews'
 import { BestSellers } from './BestSellers'
 
-export function DesignFirstProductPage() {
+interface ProductPageProps {
+  product?: any // Optional product prop - if not provided, uses default ChronoX Pro data
+}
+
+export function ProductPage({ product }: ProductPageProps) {
   return (
     <div className="bg-[#0b0d12] text-white/90 antialiased font-sans min-h-screen">
       {/* Top Announcement */}
@@ -34,14 +38,14 @@ export function DesignFirstProductPage() {
 
       <main className="max-w-7xl mx-auto px-4 md:px-6 py-10 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10">
-          <ProductGallery />
-          <ProductInfo />
+          <ProductGallery product={product} />
+          <ProductInfo product={product} />
         </div>
-        <FeatureHighlights />
+        <FeatureHighlights product={product} />
       </main>
 
-      <ProductSpecs />
-      <CustomerReviews />
+      <ProductSpecs product={product} />
+      <CustomerReviews product={product} />
       <BestSellers />
     </div>
   )

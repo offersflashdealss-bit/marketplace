@@ -2,35 +2,27 @@
 
 import { useState } from 'react'
 
-export function ProductGallery() {
-  const [mainImage, setMainImage] = useState(
-    'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80'
-  )
+interface ProductGalleryProps {
+  product?: any // Optional product prop - if not provided, uses default images
+}
+
+export function ProductGallery({ product }: ProductGalleryProps) {
+  // Use product images if provided, otherwise use default ChronoX Pro images
+  const productImages = product?.images || [
+    'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80',
+    'https://images.unsplash.com/photo-1520591799313-4756b53c1c88?q=80&w=1974&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1524594227084-3d4483f19fb1?q=80&w=1974&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1518546305927-5a555bb7020a?q=80&w=1974&auto=format&fit=crop'
+  ]
+
+  const [mainImage, setMainImage] = useState(productImages[0])
   const [isFavorite, setIsFavorite] = useState(false)
 
-  const galleryImages = [
-    {
-      thumb: 'https://images.unsplash.com/photo-1642615835477-d303d7dc9ee9?w=1080&q=80',
-      full: 'https://images.unsplash.com/photo-1520591799313-4756b53c1c88?q=80&w=1974&auto=format&fit=crop',
-      alt: 'ChronoX Pro - Black Steel view',
-    },
-    {
-      thumb: 'https://images.unsplash.com/photo-1635151227785-429f420c6b9d?w=1080&q=80',
-      full: 'https://images.unsplash.com/photo-1524594227084-3d4483f19fb1?q=80&w=1974&auto=format&fit=crop',
-      alt: 'ChronoX Pro - Dial detail',
-    },
-    {
-      thumb: 'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80',
-      full: 'https://images.unsplash.com/photo-1518546305927-5a555bb7020a?q=80&w=1974&auto=format&fit=crop',
-      alt: 'ChronoX Pro - Wrist shot',
-    },
-    {
-      thumb:
-        'https://images.unsplash.com/photo-1526045478516-99145907023c?q=80&w=800&auto=format&fit=crop',
-      full: 'https://images.unsplash.com/photo-1526045478516-99145907023c?q=80&w=1974&auto=format&fit=crop',
-      alt: 'ChronoX Pro - Sapphire caseback',
-    },
-  ]
+  const galleryImages = productImages.map((img: string, index: number) => ({
+    thumb: img,
+    full: img,
+    alt: `${product?.name || 'ChronoX Pro'} - View ${index + 1}`,
+  }))
 
   const handleImageClick = (imageUrl: string) => {
     setMainImage(imageUrl)
@@ -41,7 +33,7 @@ export function ProductGallery() {
       <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent">
         <img
           src={mainImage}
-          alt="ChronoX Pro Watch - Black Steel"
+          alt={`${product?.name || 'ChronoX Pro Watch'} - Main view`}
           className="w-full h-full object-cover"
         />
         <button
@@ -76,7 +68,7 @@ export function ProductGallery() {
       </div>
 
       <div className="grid grid-cols-4 gap-3">
-        {galleryImages.map((image, index) => (
+        {galleryImages.map((image: any, index: number) => (
           <button
             key={index}
             onClick={() => handleImageClick(image.full)}

@@ -4,13 +4,20 @@ import { useState } from 'react'
 import { useQuery } from 'convex/react'
 import { api } from '../../../../convex/_generated/api'
 
-export function ProductInfo() {
+interface ProductInfoProps {
+  product?: any // Optional product prop - if not provided, uses default ChronoX Pro data
+}
+
+export function ProductInfo({ product: productProp }: ProductInfoProps) {
   const [selectedColor, setSelectedColor] = useState('Black Steel')
   const [selectedStrap, setSelectedStrap] = useState('Steel Bracelet')
   const [quantity, setQuantity] = useState(1)
 
-  // Get product data from Convex
-  const product = useQuery(api.products.getProductByName, { name: 'ChronoX Pro — Automatic' })
+  // Get product data from Convex (fallback to ChronoX Pro if no product prop provided)
+  const fallbackProduct = useQuery(api.products.getProductByName, { name: 'ChronoX Pro — Automatic' })
+  
+  // Use provided product prop or fallback to database query
+  const product = productProp || fallbackProduct
 
   if (!product) {
     return <div className="lg:col-span-5 space-y-6">Loading...</div>
@@ -130,7 +137,7 @@ export function ProductInfo() {
         <div>
           <label className="block text-xs uppercase tracking-wide text-white/50 mb-2">Color</label>
           <div className="flex items-center gap-2" role="radiogroup" aria-label="Choose color">
-            {colors.map(color => (
+            {colors.map((color: any) => (
               <button
                 key={color.name}
                 type="button"
@@ -150,7 +157,7 @@ export function ProductInfo() {
         <div>
           <label className="block text-xs uppercase tracking-wide text-white/50 mb-2">Strap</label>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Choose strap">
-            {straps.map(strap => (
+            {straps.map((strap: string) => (
               <button
                 key={strap}
                 type="button"

@@ -7,6 +7,6 @@ export const metadata: Metadata = {
     'ChronoX Market — curated first‑copy luxury watches, accessories, and perfumes. Premium look, fair prices, fast shipping, secure checkout.',
 }
 
-export default function DesignFirstPage() {
+export default function HomePageRoute() {
   return <HomePage />
 }

@@ -8,8 +8,14 @@
  * @module
  */
 
+import type * as addNewProduct from "../addNewProduct.js";
+import type * as cleanup from "../cleanup.js";
+import type * as images from "../images.js";
+import type * as migrateHomepageData from "../migrateHomepageData.js";
+import type * as migration from "../migration.js";
 import type * as myConvexFunction from "../myConvexFunction.js";
 import type * as products from "../products.js";
+import type * as reviews from "../reviews.js";
 import type * as seed from "../seed.js";
 
 import type {
@@ -27,8 +33,14 @@ import type {
  * ```
  */
 declare const fullApi: ApiFromModules<{
+  addNewProduct: typeof addNewProduct;
+  cleanup: typeof cleanup;
+  images: typeof images;
+  migrateHomepageData: typeof migrateHomepageData;
+  migration: typeof migration;
   myConvexFunction: typeof myConvexFunction;
   products: typeof products;
+  reviews: typeof reviews;
   seed: typeof seed;
 }>;
 declare const fullApiWithMounts: typeof fullApi;
