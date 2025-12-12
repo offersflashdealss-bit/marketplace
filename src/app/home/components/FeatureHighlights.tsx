@@ -7,16 +7,16 @@ export function FeatureHighlights({ product }: FeatureHighlightsProps) {
   const productFeatures = product?.features || [
     {
       title: '2-year international warranty',
-      description: 'Full coverage worldwide'
+      description: 'Full coverage worldwide',
     },
     {
-      title: 'Free 30-day returns & express shipping', 
-      description: 'Fast and secure delivery'
+      title: 'Free 30-day returns & express shipping',
+      description: 'Fast and secure delivery',
     },
     {
       title: 'Secure checkout via SSL encryption',
-      description: 'Your data is protected'
-    }
+      description: 'Your data is protected',
+    },
   ]
 
   const features = [
@@ -35,7 +35,9 @@ export function FeatureHighlights({ product }: FeatureHighlightsProps) {
       ),
       iconBg: 'bg-emerald-500/10 border-emerald-500/20',
       title: productFeatures[0]?.title || 'Premium Materials',
-      description: productFeatures[0]?.description || '316L steel case, sapphire crystal with AR coating, and ceramic bezel for lasting clarity.',
+      description:
+        productFeatures[0]?.description ||
+        '316L steel case, sapphire crystal with AR coating, and ceramic bezel for lasting clarity.',
     },
     {
       icon: (
@@ -55,7 +57,9 @@ export function FeatureHighlights({ product }: FeatureHighlightsProps) {
       ),
       iconBg: 'bg-sky-500/10 border-sky-500/20',
       title: productFeatures[1]?.title || 'Adventure‑Ready',
-      description: productFeatures[1]?.description || '10 ATM water resistance and screw‑down crown ensure reliability on land and sea.',
+      description:
+        productFeatures[1]?.description ||
+        '10 ATM water resistance and screw‑down crown ensure reliability on land and sea.',
     },
     {
       icon: (
@@ -70,7 +74,9 @@ export function FeatureHighlights({ product }: FeatureHighlightsProps) {
       ),
       iconBg: 'bg-amber-500/10 border-amber-500/20',
       title: productFeatures[2]?.title || 'Beloved by Owners',
-      description: productFeatures[2]?.description || '4.8 average rating from 120+ verified buyers across the globe.',
+      description:
+        productFeatures[2]?.description ||
+        '4.8 average rating from 120+ verified buyers across the globe.',
     },
   ]
 

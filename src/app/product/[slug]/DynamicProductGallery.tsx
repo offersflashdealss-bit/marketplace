@@ -23,11 +23,7 @@ export function DynamicProductGallery({ product }: DynamicProductGalleryProps) {
   return (
     <section className="lg:col-span-7 space-y-4">
       <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent">
-        <img
-          src={mainImage}
-          alt={product.name}
-          className="w-full h-full object-cover"
-        />
+        <img src={mainImage} alt={product.name} className="w-full h-full object-cover" />
         <button
           onClick={() => setIsFavorite(!isFavorite)}
           className="absolute top-3 right-3 p-2 rounded-md border border-white/10 bg-black/30 hover:bg-black/50 transition"

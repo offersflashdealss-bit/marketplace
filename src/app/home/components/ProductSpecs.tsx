@@ -9,8 +9,10 @@ interface ProductSpecsProps {
 
 export function ProductSpecs({ product: productProp }: ProductSpecsProps) {
   // Get product data from Convex (fallback to ChronoX Pro if no product prop provided)
-  const fallbackProduct = useQuery(api.products.getProductByName, { name: 'ChronoX Pro — Automatic' })
-  
+  const fallbackProduct = useQuery(api.products.getProductByName, {
+    name: 'ChronoX Pro — Automatic',
+  })
+
   // Use provided product prop or fallback to database query
   const product = productProp || fallbackProduct
 

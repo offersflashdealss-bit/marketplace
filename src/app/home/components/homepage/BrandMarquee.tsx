@@ -7,7 +7,7 @@ export function BrandMarquee() {
         <span className="px-2 py-1 rounded border border-white/10 bg-white/[0.02] tracking-tight">
           CX Select
         </span>
-                <span className="px-3 py-1 rounded-full text-xs border border-white/10 bg-white/[0.03]">
+        <span className="px-3 py-1 rounded-full text-xs border border-white/10 bg-white/[0.03]">
           Editor&apos;s Choice
         </span>
         <span className="px-2 py-1 rounded border border-white/10 bg-white/[0.02] tracking-tight">

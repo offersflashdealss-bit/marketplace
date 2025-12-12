@@ -22,8 +22,6 @@ interface DynamicProductInfoProps {
 }
 
 export function DynamicProductInfo({ product }: DynamicProductInfoProps) {
-  const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name || '')
-  const [selectedStrap, setSelectedStrap] = useState(product.straps[0] || '')
   const [quantity, setQuantity] = useState(1)
 
   const handleQuantityChange = (change: number) => {
@@ -34,7 +32,7 @@ export function DynamicProductInfo({ product }: DynamicProductInfoProps) {
   }
 
   const handleAddToCart = () => {
-    console.log('Added to cart:', { product: product.name, selectedColor, selectedStrap, quantity })
+    console.log('Added to cart:', { product: product.name, quantity })
     // Add to cart logic here
   }
 
@@ -49,9 +47,13 @@ export function DynamicProductInfo({ product }: DynamicProductInfoProps) {
 
       <div className="flex items-center justify-between">
         <div className="flex items-baseline gap-3">
-          <span className="text-3xl font-semibold tracking-tight text-white">${product.price.toLocaleString()}</span>
+          <span className="text-3xl font-semibold tracking-tight text-white">
+            ${product.price.toLocaleString()}
+          </span>
           {product.originalPrice && (
-            <span className="text-white/40 line-through">${product.originalPrice.toLocaleString()}</span>
+            <span className="text-white/40 line-through">
+              ${product.originalPrice.toLocaleString()}
+            </span>
           )}
         </div>
         <div className="flex items-center gap-2">
@@ -78,9 +80,7 @@ export function DynamicProductInfo({ product }: DynamicProductInfoProps) {
               </svg>
             )}
           </div>
-          <span className="text-xs text-white/60">
-            ({product.reviewCount} reviews)
-          </span>
+          <span className="text-xs text-white/60">({product.reviewCount} reviews)</span>
         </div>
       </div>
 
@@ -129,74 +129,81 @@ export function DynamicProductInfo({ product }: DynamicProductInfoProps) {
         </div>
       </div>
 
-      {/* Color Selection */}
-      {product.colors.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-white">Color</span>
-            <span className="text-sm text-white/60">{selectedColor}</span>
-          </div>
-          <div className="flex gap-3">
-            {product.colors.map((color) => (
-              <button
-                key={color.name}
-                onClick={() => setSelectedColor(color.name)}
-                className={`
-                  w-10 h-10 rounded-full border-2 transition-all
-                  ${selectedColor === color.name ? 'border-white shadow-lg' : 'border-white/20'}
-                  ${color.className}
-                `}
-                title={color.name}
-              />
-            ))}
-          </div>
+      {/* Enhanced Quantity Section */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-medium text-white">Quantity</span>
+          <span className="text-xs text-white/50">Maximum: 10 per order</span>
         </div>
-      )}
 
-      {/* Strap Selection */}
-      {product.straps.length > 0 && (
-        <div className="space-y-3">
-          <span className="text-sm font-medium text-white">Strap</span>
-          <div className="grid grid-cols-2 gap-2">
-            {product.straps.map((strap) => (
-              <button
-                key={strap}
-                onClick={() => setSelectedStrap(strap)}
-                className={`
-                  px-3 py-2 rounded-md text-sm transition-all
-                  ${selectedStrap === strap 
-                    ? 'bg-white text-black' 
-                    : 'bg-white/10 text-white/80 hover:bg-white/20'
-                  }
-                `}
-              >
-                {strap}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Quantity */}
-      <div className="space-y-3">
-        <span className="text-sm font-medium text-white">Quantity</span>
         <div className="flex items-center gap-4">
-          <div className="flex items-center border border-white/20 rounded-md">
+          <div className="inline-flex items-center rounded-lg border-2 border-white/20 overflow-hidden bg-gradient-to-b from-white/[0.08] to-white/[0.03] shadow-sm hover:border-white/30 transition-all">
             <button
               onClick={() => handleQuantityChange(-1)}
-              className="px-3 py-2 text-white/60 hover:text-white transition"
               disabled={quantity <= 1}
+              className="px-3 py-3 text-white/90 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed border-r border-white/15 transition-colors group"
+              aria-label="Decrease quantity"
             >
-              -
+              <svg
+                className="w-3.5 h-3.5 group-hover:scale-110 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+              </svg>
             </button>
-            <span className="px-4 py-2 text-white bg-white/5">{quantity}</span>
+            <div className="px-5 py-3 bg-white/5">
+              <input
+                type="number"
+                min="1"
+                max="10"
+                value={quantity}
+                onChange={e =>
+                  setQuantity(Math.min(10, Math.max(1, parseInt(e.target.value) || 1)))
+                }
+                className="w-10 text-center bg-transparent text-white text-base font-semibold focus:outline-none [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              />
+            </div>
             <button
               onClick={() => handleQuantityChange(1)}
-              className="px-3 py-2 text-white/60 hover:text-white transition"
               disabled={quantity >= 10}
+              className="px-3 py-3 text-white/90 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed border-l border-white/15 transition-colors group"
+              aria-label="Increase quantity"
             >
-              +
+              <svg
+                className="w-3.5 h-3.5 group-hover:scale-110 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
             </button>
+          </div>
+
+          <div className="flex-1 text-sm text-white/60">
+            <span className="inline-flex items-center gap-1.5">
+              <svg
+                className="w-4 h-4 text-emerald-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              <span>{quantity > 5 ? 'Bulk order' : 'In stock'}</span>
+            </span>
           </div>
         </div>
       </div>

@@ -60,7 +60,7 @@ export function NewArrivals() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {newArrivals?.map((product) => (
+          {newArrivals?.map(product => (
             <Link
               href={`/product/${product.slug}`}
               key={product._id}
@@ -77,7 +77,7 @@ export function NewArrivals() {
                 <button
                   className="absolute top-3 right-3 p-2 rounded-md border border-white/10 bg-black/30 hover:bg-black/50 transition"
                   aria-label="Wishlist"
-                  onClick={(e) => {
+                  onClick={e => {
                     e.preventDefault()
                     // Add to wishlist logic here
                   }}
@@ -121,9 +121,9 @@ export function NewArrivals() {
                     <span className="text-white/50 line-through">${product.originalPrice}</span>
                   )}
                 </div>
-                <button 
+                <button
                   className="mt-3 w-full px-3 py-2 rounded-md border border-white/10 bg-white/[0.04] hover:bg-white/[0.06] text-sm transition"
-                  onClick={(e) => {
+                  onClick={e => {
                     e.preventDefault()
                     // Add to cart logic here
                   }}

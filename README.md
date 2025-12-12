@@ -28,6 +28,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 This project includes comprehensive visual regression testing using Storybook and Chromatic.
 
 ### Quick Start
+
 ```bash
 # Start Storybook
 npm run storybook
@@ -37,6 +38,7 @@ npm run chromatic
 ```
 
 ### Documentation
+
 All visual testing documentation is organized in the `chromatic/` folder:
 
 - **[chromatic/README.md](./chromatic/README.md)** - Overview and quick reference
@@ -46,6 +48,7 @@ All visual testing documentation is organized in the `chromatic/` folder:
 - **[chromatic/CHROMATIC_TESTING_WORKFLOW.md](./chromatic/CHROMATIC_TESTING_WORKFLOW.md)** - Comprehensive strategy
 
 ### Storybook
+
 - **Local**: http://localhost:6006/
 - **Stories**: Components are documented with comprehensive examples
 - **Coverage**: EnhancedBuyBox with 10 story variations across 3 breakpoints

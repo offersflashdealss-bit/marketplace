@@ -1,9 +1,6 @@
 {
   "permissions": {
-    "allow": [
-      "Bash(find:*)",
-      "Bash(rm:*)"
-    ],
+    "allow": ["Bash(find:*)", "Bash(rm:*)"],
     "deny": [],
     "ask": []
   }

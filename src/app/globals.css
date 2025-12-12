@@ -4,96 +4,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* DaisyUI theme variables */
-[data-theme='gaming'] {
-  --p: 97 100% 41%; /* primary: #00FF88 */
-  --s: 319 100% 50%; /* secondary: #FF0080 */
-  --a: 193 100% 50%; /* accent: #00D4FF */
-  --n: 240 12% 14%; /* neutral: #1A1B23 */
-  --b1: 240 14% 7%; /* base-100: #0F0F14 */
-  --b2: 240 12% 14%; /* base-200: #1A1B23 */
-  --b3: 240 10% 21%; /* base-300: #2A2B35 */
-}
-
-/* Luxury Tropical Theme - DaisyUI v5 Compatible */
-[data-theme='luxury-tropical'] {
-  color-scheme: light;
-
-  /* Primary - Luxury Gold */
-  --p: 45 85% 55%; /* #D4AF37 */
-  --pc: 0 0% 100%; /* white text on primary */
-  --pf: 45 85% 45%; /* primary focus */
-
-  /* Secondary - Turquoise Waters */
-  --s: 175 70% 50%; /* #26d0ce */
-  --sc: 0 0% 100%; /* white text on secondary */
-  --sf: 175 70% 40%; /* secondary focus */
-
-  /* Accent - Coral */
-  --a: 15 85% 65%; /* #ff7a7a */
-  --ac: 0 0% 100%; /* white text on accent */
-  --af: 15 85% 55%; /* accent focus */
-
-  /* Neutral - Charcoal */
-  --n: 210 15% 25%; /* #36454F */
-  --nc: 0 0% 100%; /* white text on neutral */
-  --nf: 210 15% 20%; /* neutral focus */
-
-  /* Base Colors - Cream/Ivory */
-  --b1: 45 25% 97%; /* #faf9f5 - lightest background */
-  --b2: 45 20% 94%; /* #f2f0ea - secondary background */
-  --b3: 45 15% 88%; /* #e3dfd5 - borders, dividers */
-  --bc: 210 15% 25%; /* dark text on base */
-
-  /* State Colors */
-  --in: 200 80% 55%; /* info: ocean blue */
-  --inc: 0 0% 100%; /* white text on info */
-  --su: 140 60% 50%; /* success: palm green */
-  --suc: 0 0% 100%; /* white text on success */
-  --wa: 45 95% 55%; /* warning: mango */
-  --wac: 0 0% 0%; /* black text on warning */
-  --er: 348 80% 60%; /* error: hibiscus pink */
-  --erc: 0 0% 100%; /* white text on error */
-
-  /* Component styling */
-  --rounded-box: 0.75rem;
-  --rounded-btn: 0.5rem;
-  --rounded-badge: 1rem;
-  --animation-btn: 0.25s;
-  --animation-input: 0.2s;
-  --btn-focus-scale: 0.95;
-  --border-btn: 1px;
-  --tab-border: 1px;
-  --tab-radius: 0.5rem;
-}
-
-/* Custom luxury theme variables */
+/* Luxury theme colors */
 :root {
-  --luxury-gold: #d4af37;
-  --luxury-dark-gold: #b8941f;
-  --luxury-platinum: #e5e4e2;
-  --luxury-charcoal: #36454f;
-  --luxury-deep-navy: #1b2951;
-}
-
-/* Font variables */
-:root {
-  --font-inter: var(--font-inter);
-  --font-playfair: var(--font-playfair);
-}
-
-/* Utility classes for luxury theme */
-.font-luxury {
-  font-family: var(--font-playfair), serif;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-inter), sans-serif;
+  --luxury-gold: #D4AF37;
+  --luxury-dark-gold: #B8941F;
+  --luxury-platinum: #E5E4E2;
+  --luxury-charcoal: #36454F;
+  --luxury-deep-navy: #1B2951;
 }
 
 /* Custom scrollbar */
@@ -106,12 +23,26 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--luxury-gold);
+  background: #D4AF37;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--luxury-dark-gold);
+  background: #B8941F;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Utility classes for luxury theme */
+.font-luxury {
+  font-family: 'Playfair Display', serif;
 }
 
 /* Loading animation for images */
@@ -211,306 +142,6 @@ body {
     0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
-/* Collapsible section animations */
-.collapsible-content {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: top;
-}
-
-/* Product gallery enhancements */
-.product-image {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.zoom-hover:hover .product-image {
-  transform: scale(1.1);
-}
-
-/* Enhanced Mobile optimizations */
-@media (max-width: 768px) {
-  /* Improve touch targets */
-  .touch-target {
-    min-height: 44px;
-    min-width: 44px;
-  }
-
-  /* Better scrolling for mobile */
-  .mobile-scroll {
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    scroll-snap-type: x mandatory;
-  }
-
-  .mobile-scroll::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mobile-scroll > * {
-    scroll-snap-align: start;
-  }
-
-  /* Mobile sticky cart for product pages */
-  .mobile-sticky-cart {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: white;
-    padding: 16px;
-    border-top: 1px solid #e5e7eb;
-    z-index: 40;
-    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
-  }
-
-  .mobile-product-spacing {
-    padding-bottom: 80px;
-  }
-
-  /* Enhanced mobile carousel */
-  .mobile-carousel {
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-  }
-
-  .mobile-carousel > * {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  /* Improved mobile typography */
-  .mobile-text-optimize {
-    text-size-adjust: none;
-    -webkit-text-size-adjust: none;
-    -moz-text-size-adjust: none;
-  }
-
-  /* Better button spacing for mobile */
-  .mobile-button-spacing {
-    margin-bottom: 12px;
-  }
-
-  /* Mobile-specific image gallery improvements */
-  .mobile-gallery-spacing {
-    padding: 0 16px;
-    margin: 0 -16px;
-  }
-
-  /* Improve mobile form inputs */
-  .mobile-input-optimize {
-    font-size: 16px; /* Prevents zoom on iOS */
-    border-radius: 8px;
-    min-height: 44px;
-  }
-
-  /* Mobile product grid optimizations */
-  .mobile-product-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  /* Enhanced mobile button styles */
-  .mobile-button-enhance {
-    min-height: 48px;
-    font-size: 16px;
-    border-radius: 12px;
-    touch-action: manipulation;
-  }
-}
-
-/* Touch-friendly interactions */
-.touch-manipulation {
-  touch-action: manipulation;
-}
-
-/* Hide scrollbars for cleaner mobile experience */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* Shimmer animation for loading states */
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-shimmer {
-  animation: shimmer 2s infinite linear;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-  background-size: 200% 100%;
-}
-
-/* Robust Two-Column Product Layout */
-.product-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-@media (min-width: 1024px) {
-  .product-container {
-    flex-direction: row;
-    gap: 3rem; /* 48px */
-  }
-}
-
-@media (min-width: 1280px) {
-  .product-container {
-    gap: 4rem; /* 64px */
-  }
-}
-
-.image-gallery-column {
-  flex: 1;
-  min-width: 0; /* Prevents flex items from overflowing */
-  width: 100%;
-  max-width: 100%;
-}
-
-@media (min-width: 1024px) {
-  .image-gallery-column {
-    position: sticky;
-    top: 1.25rem; /* 20px */
-    max-width: 50%;
-  }
-}
-
-.product-info-column {
-  flex: 1;
-  min-width: 0; /* Prevents flex items from overflowing */
-  width: 100%;
-  max-width: 100%;
-  overflow-wrap: break-word;
-}
-
-@media (min-width: 1024px) {
-  .product-info-column {
-    max-width: 500px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .product-info-column {
-    max-width: 550px;
-  }
-}
-
-/* Extra large desktop optimizations */
-@media (min-width: 1536px) {
-  .product-container {
-    gap: 5rem; /* 80px */
-  }
-
-  .product-info-column {
-    max-width: 600px;
-  }
-
-  .image-gallery-column {
-    max-width: 55%;
-  }
-}
-
-/* Ultra-wide desktop optimizations */
-@media (min-width: 1920px) {
-  .product-container {
-    max-width: 1600px;
-    margin: 0 auto;
-  }
-}
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
 /* Custom animations for reviews */
 @keyframes fadeIn {
   from {
@@ -521,4 +152,8 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
 }

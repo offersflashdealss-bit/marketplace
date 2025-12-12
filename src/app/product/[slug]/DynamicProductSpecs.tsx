@@ -57,9 +57,7 @@ export function DynamicProductSpecs({ product }: DynamicProductSpecsProps) {
                 <span className="text-white/70 text-sm font-medium min-w-0 flex-shrink-0 pr-4">
                   {spec.label}
                 </span>
-                <span className="text-white text-sm text-right">
-                  {spec.value}
-                </span>
+                <span className="text-white text-sm text-right">{spec.value}</span>
               </div>
             ))}
           </div>

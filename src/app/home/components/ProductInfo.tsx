@@ -9,22 +9,19 @@ interface ProductInfoProps {
 }
 
 export function ProductInfo({ product: productProp }: ProductInfoProps) {
-  const [selectedColor, setSelectedColor] = useState('Black Steel')
-  const [selectedStrap, setSelectedStrap] = useState('Steel Bracelet')
   const [quantity, setQuantity] = useState(1)
 
   // Get product data from Convex (fallback to ChronoX Pro if no product prop provided)
-  const fallbackProduct = useQuery(api.products.getProductByName, { name: 'ChronoX Pro — Automatic' })
-  
+  const fallbackProduct = useQuery(api.products.getProductByName, {
+    name: 'ChronoX Pro — Automatic',
+  })
+
   // Use provided product prop or fallback to database query
   const product = productProp || fallbackProduct
 
   if (!product) {
     return <div className="lg:col-span-5 space-y-6">Loading...</div>
   }
-
-  const colors = product.colors
-  const straps = product.straps
 
   const handleQuantityChange = (change: number) => {
     const newQuantity = quantity + change
@@ -34,7 +31,7 @@ export function ProductInfo({ product: productProp }: ProductInfoProps) {
   }
 
   const handleAddToCart = () => {
-    console.log('Added to cart:', { selectedColor, selectedStrap, quantity })
+    console.log('Added to cart:', { product: product.name, quantity })
     // Add to cart logic here
   }
 
@@ -133,85 +130,92 @@ export function ProductInfo({ product: productProp }: ProductInfoProps) {
       </div>
 
       <div className="space-y-6">
-        {/* Color Selection */}
-        <div>
-          <label className="block text-xs uppercase tracking-wide text-white/50 mb-2">Color</label>
-          <div className="flex items-center gap-2" role="radiogroup" aria-label="Choose color">
-            {colors.map((color: any) => (
-              <button
-                key={color.name}
-                type="button"
-                onClick={() => setSelectedColor(color.name)}
-                className={`w-9 h-9 rounded-full border border-white/20 ${color.className} hover:ring-2 hover:ring-white/40 ring-offset-2 ring-offset-transparent transition ${
-                  selectedColor === color.name ? 'ring-2 ring-white/60' : ''
-                }`}
-                aria-label={color.name}
-              >
-                <span className="sr-only">{color.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Strap Selection */}
-        <div>
-          <label className="block text-xs uppercase tracking-wide text-white/50 mb-2">Strap</label>
-          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Choose strap">
-            {straps.map((strap: string) => (
-              <button
-                key={strap}
-                type="button"
-                onClick={() => setSelectedStrap(strap)}
-                className={`px-3 py-1.5 rounded-md border text-sm transition focus:outline-none focus:ring-2 ${
-                  selectedStrap === strap
-                    ? 'border-white/20 bg-white/[0.06] focus:ring-white/30'
-                    : 'border-white/20 bg-white/[0.02] hover:border-white/30 focus:ring-white/20'
-                }`}
-              >
-                {strap}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Quantity and Actions */}
-        <div className="flex flex-col gap-4">
-          <div className="w-full">
-            <label
-              htmlFor="qty"
-              className="block uppercase text-xs text-white/50 tracking-wide mb-2"
-            >
-              Qty
+        {/* Enhanced Quantity Section */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <label htmlFor="qty" className="text-sm font-medium text-white">
+              Quantity
             </label>
-            <div className="inline-flex items-center border border-white/15 rounded-md overflow-hidden bg-white/[0.03]">
+            <span className="text-xs text-white/50">Maximum: 10 per order</span>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <div className="inline-flex items-center rounded-lg border-2 border-white/20 overflow-hidden bg-gradient-to-b from-white/[0.08] to-white/[0.03] shadow-sm hover:border-white/30 transition-all">
               <button
                 type="button"
                 onClick={() => handleQuantityChange(-1)}
-                className="px-3 py-2 text-white/80 hover:bg-white/[0.06] border-r border-white/10"
+                disabled={quantity <= 1}
+                className="px-3 py-3 text-white/90 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed border-r border-white/15 transition-colors group"
                 aria-label="Decrease quantity"
               >
-                −
+                <svg
+                  className="w-3.5 h-3.5 group-hover:scale-110 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+                </svg>
               </button>
-              <input
-                id="qty"
-                type="number"
-                min="1"
-                max="10"
-                value={quantity}
-                onChange={e => setQuantity(parseInt(e.target.value) || 1)}
-                className="w-16 text-center bg-transparent text-white/90 py-2 focus:outline-none"
-              />
+              <div className="px-5 py-3 bg-white/5">
+                <input
+                  id="qty"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value={quantity}
+                  onChange={e =>
+                    setQuantity(Math.min(10, Math.max(1, parseInt(e.target.value) || 1)))
+                  }
+                  className="w-10 text-center bg-transparent text-white text-base font-semibold focus:outline-none [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                />
+              </div>
               <button
                 type="button"
                 onClick={() => handleQuantityChange(1)}
-                className="px-3 py-2 text-white/80 hover:bg-white/[0.06] border-l border-white/10"
+                disabled={quantity >= 10}
+                className="px-3 py-3 text-white/90 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed border-l border-white/15 transition-colors group"
                 aria-label="Increase quantity"
               >
-                +
+                <svg
+                  className="w-3.5 h-3.5 group-hover:scale-110 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 4v16m8-8H4"
+                  />
+                </svg>
               </button>
             </div>
-          </div>
 
+            <div className="flex-1 text-sm text-white/60">
+              <span className="inline-flex items-center gap-1.5">
+                <svg
+                  className="w-4 h-4 text-emerald-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span>{quantity > 5 ? 'Bulk order' : 'In stock'}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex flex-col gap-4">
           <div className="w-full">
             <button
               onClick={handleAddToCart}

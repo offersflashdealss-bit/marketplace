@@ -1,9 +1,9 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useQuery, useMutation } from "convex/react"
-import { api } from "../../../../convex/_generated/api"
-import type { Id } from "../../../../convex/_generated/dataModel"
+import { useState } from 'react'
+import { useQuery, useMutation } from 'convex/react'
+import { api } from '../../../../convex/_generated/api'
+import type { Id } from '../../../../convex/_generated/dataModel'
 
 interface CustomerReviewsProps {
   product?: any // Optional product prop - if not provided, uses default ChronoX Pro data
@@ -19,37 +19,47 @@ export function CustomerReviews({ product: productProp }: CustomerReviewsProps) 
   // Get the first product (ChronoX Pro) if no product prop provided
   const products = useQuery(api.products.getAllProducts)
   const fallbackProduct = products?.[0]
-  
+
   // Use provided product prop or fallback to database query
   const product = productProp || fallbackProduct
   const productId = product?._id
 
   // Fetch reviews with pagination and filtering
-  const reviewsData = useQuery(api.reviews.getReviews, productId ? {
-    productId: productId as Id<"products">,
-    limit: loadedReviews,
-    offset: 0,
-    filter: selectedFilter
-  } : "skip")
+  const reviewsData = useQuery(
+    api.reviews.getReviews,
+    productId
+      ? {
+          productId: productId as Id<'products'>,
+          limit: loadedReviews,
+          offset: 0,
+          filter: selectedFilter,
+        }
+      : 'skip'
+  )
 
   // Get review statistics
-  const reviewStats = useQuery(api.reviews.getReviewStats, productId ? {
-    productId: productId as Id<"products">
-  } : "skip")
+  const reviewStats = useQuery(
+    api.reviews.getReviewStats,
+    productId
+      ? {
+          productId: productId as Id<'products'>,
+        }
+      : 'skip'
+  )
 
   const incrementHelpful = useMutation(api.reviews.incrementHelpfulCount)
 
-  const handleHelpful = async (reviewId: Id<"reviews">) => {
+  const handleHelpful = async (reviewId: Id<'reviews'>) => {
     try {
       await incrementHelpful({ reviewId })
     } catch (error) {
-      console.error("Error updating helpful count:", error)
+      console.error('Error updating helpful count:', error)
     }
   }
 
   const handleLoadMore = async () => {
     if (isLoading || !reviewsData?.hasMore) return
-    
+
     setIsLoading(true)
     // Add a small delay for smooth UX
     setTimeout(() => {
@@ -201,7 +211,7 @@ export function CustomerReviews({ product: productProp }: CustomerReviewsProps) 
 
         {reviewsData.hasMore && (
           <div className="mt-8 flex justify-center">
-            <button 
+            <button
               onClick={handleLoadMore}
               disabled={isLoading}
               className="hover:bg-white/[0.06] text-sm border-white/10 border rounded-md pt-2 pr-4 pb-2 pl-4 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
@@ -209,8 +219,19 @@ export function CustomerReviews({ product: productProp }: CustomerReviewsProps) 
               {isLoading ? (
                 <>
                   <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    ></circle>
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    ></path>
                   </svg>
                   Loading...
                 </>
@@ -220,7 +241,7 @@ export function CustomerReviews({ product: productProp }: CustomerReviewsProps) 
             </button>
           </div>
         )}
-        
+
         {/* Show review count */}
         <div className="mt-4 flex justify-center">
           <span className="text-xs text-white/50">

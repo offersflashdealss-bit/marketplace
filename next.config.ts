@@ -28,8 +28,7 @@ const nextConfig: NextConfig = {
 
   // Experimental features for performance
   experimental: {
-    optimizeCss: true,
-    optimizePackageImports: ['lucide-react', '@heroicons/react'],
+    // optimizeCss: true, // Disabled due to critters dependency removal
   },
 
   // Compiler optimizations

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { DynamicProductPage } from './DynamicProductPage'
-import { generateSlug } from '../../../lib/utils'
 
 interface ProductPageProps {
   params: Promise<{
@@ -19,7 +18,13 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return {
     title: `${productName} | Premium Timepiece Collection`,
     description: `Discover the ${productName} - a premium timepiece featuring exceptional craftsmanship, precision engineering, and luxury design.`,
-    keywords: ['luxury watches', 'premium timepieces', productName, 'chronograph', 'automatic watch'],
+    keywords: [
+      'luxury watches',
+      'premium timepieces',
+      productName,
+      'chronograph',
+      'automatic watch',
+    ],
     openGraph: {
       title: `${productName} | Premium Timepiece Collection`,
       description: `Discover the ${productName} - a premium timepiece featuring exceptional craftsmanship, precision engineering, and luxury design.`,

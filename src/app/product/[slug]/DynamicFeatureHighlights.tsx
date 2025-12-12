@@ -17,9 +17,7 @@ export function DynamicFeatureHighlights({ product }: DynamicFeatureHighlightsPr
   return (
     <section className="mt-16 md:mt-20">
       <div className="text-center mb-10">
-        <h2 className="text-2xl md:text-3xl font-semibold text-white mb-4">
-          Key Features
-        </h2>
+        <h2 className="text-2xl md:text-3xl font-semibold text-white mb-4">Key Features</h2>
         <p className="text-white/60 max-w-2xl mx-auto">
           Discover what makes this timepiece exceptional
         </p>
@@ -47,9 +45,7 @@ export function DynamicFeatureHighlights({ product }: DynamicFeatureHighlightsPr
               </div>
               <h3 className="font-semibold text-white">{feature.title}</h3>
             </div>
-            <p className="text-white/70 text-sm leading-relaxed">
-              {feature.description}
-            </p>
+            <p className="text-white/70 text-sm leading-relaxed">{feature.description}</p>
           </div>
         ))}
       </div>

@@ -14,13 +14,13 @@ interface DynamicCustomerReviewsProps {
 }
 
 export function DynamicCustomerReviews({ product }: DynamicCustomerReviewsProps) {
-  const reviewsData = useQuery(api.reviews.getReviews, { 
-    productId: product._id as Id<"products">, 
-    limit: 6 
+  const reviewsData = useQuery(api.reviews.getReviews, {
+    productId: product._id as Id<'products'>,
+    limit: 6,
   })
-  
-  const reviewStats = useQuery(api.reviews.getReviewStats, { 
-    productId: product._id as Id<"products"> 
+
+  const reviewStats = useQuery(api.reviews.getReviewStats, {
+    productId: product._id as Id<'products'>,
   })
 
   if (!reviewsData || !reviewStats) {
@@ -45,12 +45,8 @@ export function DynamicCustomerReviews({ product }: DynamicCustomerReviewsProps)
     <section id="reviews" className="w-full bg-[#0b0d12] py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-semibold text-white mb-4">
-            Customer Reviews
-          </h2>
-          <p className="text-white/60">
-            See what our customers say about {product.name}
-          </p>
+          <h2 className="text-2xl md:text-3xl font-semibold text-white mb-4">Customer Reviews</h2>
+          <p className="text-white/60">See what our customers say about {product.name}</p>
         </div>
 
         {/* Rating Summary */}
@@ -74,7 +70,7 @@ export function DynamicCustomerReviews({ product }: DynamicCustomerReviewsProps)
 
           {/* Rating Distribution */}
           <div className="space-y-2">
-            {[5, 4, 3, 2, 1].map((rating) => {
+            {[5, 4, 3, 2, 1].map(rating => {
               const count = ratingDistribution[rating] || 0
               const percentage = totalReviews > 0 ? (count / totalReviews) * 100 : 0
               return (
@@ -131,9 +127,7 @@ export function DynamicCustomerReviews({ product }: DynamicCustomerReviewsProps)
                   ))}
                 </div>
 
-                <p className="text-white/80 text-sm leading-relaxed mb-4">
-                  {review.text}
-                </p>
+                <p className="text-white/80 text-sm leading-relaxed mb-4">{review.text}</p>
 
                 {review.images && review.images.length > 0 && (
                   <div className="flex gap-2 mb-4">
@@ -152,7 +146,12 @@ export function DynamicCustomerReviews({ product }: DynamicCustomerReviewsProps)
                   <span>{review.purchase}</span>
                   <div className="flex items-center gap-1">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V18m-7-8a2 2 0 01-2-2V6a2 2 0 012-2h2.343M7 20L4.414 17.414A2 2 0 014 16.172V6.828a2 2 0 01.586-1.414L6 4h1.343" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V18m-7-8a2 2 0 01-2-2V6a2 2 0 012-2h2.343M7 20L4.414 17.414A2 2 0 014 16.172V6.828a2 2 0 01.586-1.414L6 4h1.343"
+                      />
                     </svg>
                     <span>{review.helpfulCount}</span>
                   </div>
@@ -166,8 +165,18 @@ export function DynamicCustomerReviews({ product }: DynamicCustomerReviewsProps)
         {reviews.length === 0 && (
           <div className="text-center py-12">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-white/5 flex items-center justify-center">
-              <svg className="w-8 h-8 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              <svg
+                className="w-8 h-8 text-white/40"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                />
               </svg>
             </div>
             <h3 className="text-white font-medium mb-2">No reviews yet</h3>

@@ -12,7 +12,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
     'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80',
     'https://images.unsplash.com/photo-1520591799313-4756b53c1c88?q=80&w=1974&auto=format&fit=crop',
     'https://images.unsplash.com/photo-1524594227084-3d4483f19fb1?q=80&w=1974&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1518546305927-5a555bb7020a?q=80&w=1974&auto=format&fit=crop'
+    'https://images.unsplash.com/photo-1518546305927-5a555bb7020a?q=80&w=1974&auto=format&fit=crop',
   ]
 
   const [mainImage, setMainImage] = useState(productImages[0])

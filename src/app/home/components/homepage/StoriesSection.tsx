@@ -21,8 +21,8 @@ export function StoriesSection() {
                   className="text-xl md:text-2xl text-white tracking-tight"
                   style={{ letterSpacing: '-0.01em' }}
                 >
-                  &quot;Luxury isn&apos;t a price tag—it&apos;s how you feel when the clasp closes and the night
-                  begins.&quot;
+                  &quot;Luxury isn&apos;t a price tag—it&apos;s how you feel when the clasp closes
+                  and the night begins.&quot;
                 </blockquote>
                 <div className="mt-2 text-sm text-white/60">— CX Community</div>
               </div>
